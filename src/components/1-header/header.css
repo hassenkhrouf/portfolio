@@ -1,0 +1,155 @@
+/* ==========================
+ table of contents
+=============================
+ 
+1. Header Design
+2. Button & Icon
+3. Modal Styles
+4. Responsive Design
+ 
+*/
+
+/* ===============
+   1. Header Design
+================ */
+header.flex {
+    justify-content: space-between;
+    padding: 0 2.4rem;
+    margin-top: 1.2rem;
+}
+
+header.flex nav {
+    background-color: var(--bgHeader);
+    padding: 0.7rem 1.6rem;
+    border-radius: 55px;
+}
+
+header ul {
+    gap: 16px;
+}
+
+header ul li a {
+    color: var(--title-color);
+    opacity: 0.9;
+    font-size: 0.88rem;
+    font-weight: 500;
+}
+
+header ul li a:hover {
+    color: var(--blue);
+    opacity: 1;
+    font-size: 0.9rem;
+}
+
+header button.menu {
+    display: none;
+}
+
+/* ===============
+    /* Modal Styles 
+================ */
+header .fixed {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(40, 40, 48, 0.9);
+    backdrop-filter: blur(4px);
+}
+
+@keyframes animationModale {
+    0% {
+        scale: 0;
+    }
+
+    60% {
+        scale: 1.2;
+    }
+
+    100% {
+        scale: 1;
+    }
+}
+
+header .fixed ul.modal {
+    animation: animationModale 0.5s 1;
+    width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    border-radius: 1rem;
+    background-color: var(--secondary-color);
+}
+
+header .fixed ul.modal li {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.7rem;
+    padding-top: 0.7rem;
+}
+
+header .fixed ul.modal li:first-child {
+    text-align: right;
+    border-bottom: none;
+    padding-bottom: 0rem;
+    padding-top: 0.2rem;
+}
+
+header .fixed ul.modal li:last-child {
+    border-bottom: none;
+}
+
+/* ===============
+/* Buttons & Icons
+================ */
+header .icon-menu,
+header .mode {
+    background-color: var(--bgHeader);
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(244, 165, 96, 0.2);
+    color: var(--subtitle-color);
+    transition: 0.2s;
+    box-shadow: 1px 1px 40px rgba(0, 0, 0, 0.2);
+}
+
+header .icon-sun {
+    color: #ffa600e3;
+}
+
+header .icon-menu:hover,
+header .mode:hover {
+    color: var(--title-color);
+    border: 1px solid rgba(244, 165, 96);
+}
+
+header .icon-close {
+    font-size: 1.4rem;
+    color: var(--subtitle-color);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+header .icon-close:hover {
+    color: crimson;
+    font-size: 1.6rem;
+    transform: rotate(180deg);
+}
+
+/* ===============
+/* Responsive Styles 
+================ */
+@media (max-width: 720px) {
+    header.flex nav {
+        display: none;
+    }
+
+    header button.menu {
+        display: block;
+    }
+}
