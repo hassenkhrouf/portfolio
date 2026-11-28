@@ -11,6 +11,9 @@ export default [
   reactHooks.configs.flat.recommended,
   {
     files: ["**/*.{js,jsx}"],
+    plugins: {
+      "react-refresh": reactRefresh,
+    },
     languageOptions: {
       parserOptions: {
         ecmaVersion: "latest",
@@ -21,8 +24,14 @@ export default [
         ...globals.browser,
       },
     },
+    settings: {
+      react: {
+        version: "detect",
+      },
+    },
     rules: {
       "no-unused-vars": "warn",
+      "react/react-in-jsx-scope": "off",
       "react-refresh/only-export-components": "warn",
     },
   },

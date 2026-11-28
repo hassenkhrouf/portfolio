@@ -1,22 +1,15 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./main.css";
 import { projects } from "./MyProjects";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 
 export default function Main() {
   const [currentActive, setCurrentActive] = useState("all");
-  const [myProjects, setMyProjects] = useState(projects);
 
-  const [projectsFiltred, setProjectsFiltred] = useState(myProjects);
-  useEffect(() => {
-    if (currentActive === "all") {
-      setProjectsFiltred(myProjects);
-    } else {
-      setProjectsFiltred(
-        myProjects.filter((item) => item.category === currentActive)
-      );
-    }
-  }, [currentActive]);
+  const projectsFiltred =
+    currentActive === "all"
+      ? projects
+      : projects.filter((item) => item.category === currentActive);
 
   return (
     <main className="flex">
@@ -61,24 +54,56 @@ export default function Main() {
 
       <motion.section layout className="right-section flex">
         <AnimatePresence>
-          {projectsFiltred.map((item, index) => (
-            <article className="card border" key={index}>
-              <img src={item.image} alt="" width={266} />
+          {projectsFiltred.map((item) => (
+            <article className="card border" key={item.title}>
+              <img
+                src={item.image}
+                alt={`${item.title} preview`}
+                width={266}
+                loading="lazy"
+                onError={(event) => {
+                  event.currentTarget.onerror = null;
+                  event.currentTarget.src = "./1.png";
+                }}
+              />
               <div className="box" style={{ width: "266px" }}>
                 <h2 className="title">{item.title}</h2>
                 <p className="sub-title">{item.description}</p>
                 <div className="icons flex">
                   <div style={{ gap: "10px" }} className="flex">
-                    <div className="icon-link"></div>
-                    <div className="icon-github"></div>
+                    {item.demo ? (
+                      <a
+                        className="icon-link"
+                        href={item.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Open the ${item.title} demo`}
+                      ></a>
+                    ) : (
+                      <div className="icon-link"></div>
+                    )}
+                    <a
+                      className="icon-github"
+                      href={item.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open the ${item.title} source code`}
+                    ></a>
                   </div>
-                  <a className="more flex" href="">
-                    more
-                    <span
-                      style={{ alignSelf: "end" }}
-                      className="icon-arrow_forward"
-                    ></span>
-                  </a>
+                  {item.demo ? (
+                    <a
+                      className="more flex"
+                      href={item.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      more
+                      <span
+                        style={{ alignSelf: "end" }}
+                        className="icon-arrow_forward"
+                      ></span>
+                    </a>
+                  ) : null}
                 </div>
               </div>
             </article>

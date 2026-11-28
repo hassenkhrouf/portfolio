@@ -1,16 +1,56 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio site presenting selected projects, an about section, and a contact form.
 
-Currently, two official plugins are available:
+**Live site:** <https://portfolio-lovat-nine-74.vercel.app>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Project gallery with category filters (HTML/CSS, JavaScript, React, Node & Express, Angular)
+- Project cards linking to the live demo and the GitHub repository
+- Animated sections and hero
+- Contact form handled by Formspree
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React 19
+- Vite 7
+- Motion (animation)
+- Lottie React
+- Formspree React
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Open the URL printed by Vite (usually <http://localhost:5173>).
+
+## Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The production build is written to `dist/`.
+
+## Project structure
+
+```
+src/
+  components/1-header/   Navigation
+  components/2-hero/     Hero section
+  components/3-main/     Project gallery and filters
+  components/4-contact/  Contact form
+  components/5-footer/   Footer
+```
+
+Projects are defined in `src/components/3-main/MyProjects.js`. Each entry has a title, category, description, preview image, demo URL, and repository URL.
+
+## Notes
+
+- Preview images are loaded from GitHub's Open Graph endpoint, with a local fallback.
+- The contact form requires a Formspree form id to send messages.
