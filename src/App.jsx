@@ -1,36 +1,61 @@
-import { useState } from "react";
-import Header from "./components/1-header/Header";
-import Footer from "./components/5-footer/Footer";
-import Hero from "./components/2-hero/Hero";
-import Main from "./components/3-main/Main";
-import Contact from "./components/4-contact/Contact";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { content } from "./i18n";
+import Nav from "./components/Nav";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Services from "./components/Services";
+import Work from "./components/Work";
+import Experience from "./components/Experience";
+import Education from "./components/Education";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 
-function App() {
-  const [scroll, setScroll] = useState(0);
-  useEffect(() => {
-    window.addEventListener("scroll", () => {
-      setScroll(window.scrollY > 100 ? 1 : 0);
-    });
-  }, []);
-  return (
-    <div className="container" id="up">
-      <Header />
+const STORAGE_KEY = "hk-lang";
 
-      <Hero />
-      <div className="divider" />
-      <Main />
-      <div className="divider" />
-      <Contact />
-      <div className="divider" />
-      <Footer />
-      {scroll && (
-        <a href="#up" style={{ opacity: scroll, transition: "1s" }}>
-          <button className="scroll2Top icon-keyboard_arrow_up"></button>
-        </a>
-      )}
-    </div>
-  );
+function initialLang() {
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    if (saved === "en" || saved === "fr") return saved;
+  } catch {
+    /* storage can be unavailable in private mode */
+  }
+  return navigator.language?.toLowerCase().startsWith("fr") ? "fr" : "en";
 }
 
-export default App;
+export default function App() {
+  const [lang, setLang] = useState(initialLang);
+  const t = content[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title = t.meta.title;
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", t.meta.description);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      /* ignore */
+    }
+  }, [lang, t]);
+
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <Nav t={t} lang={lang} onLangChange={setLang} />
+      <main id="main">
+        <Hero t={t} />
+        <About t={t} />
+        <Services t={t} />
+        <Work t={t} />
+        <Experience t={t} />
+        <Education t={t} />
+        <Skills t={t} />
+        <Contact t={t} />
+      </main>
+      <Footer t={t} />
+    </>
+  );
+}

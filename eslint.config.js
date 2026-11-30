@@ -33,6 +33,10 @@ export default [
       "no-unused-vars": "warn",
       "react/react-in-jsx-scope": "off",
       "react-refresh/only-export-components": "warn",
+      // Every section receives the same `t` object, and its shape is defined in
+      // one place (src/i18n.js). Duplicating that shape as propTypes in ten
+      // components would add noise without adding safety.
+      "react/prop-types": "off",
     },
   },
 ];
