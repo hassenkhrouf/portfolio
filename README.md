@@ -1,5 +1,7 @@
 # Portfolio — Hassen Khrouf
 
+[![CI](https://github.com/hassenkhrouf/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/hassenkhrouf/portfolio/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Personal site for Hassen Khrouf, full-stack developer in Tunis. One page, two
 languages (EN/FR), five selected projects with live links, and a CV download.
 
