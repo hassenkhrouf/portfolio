@@ -10,6 +10,13 @@ export default [
   pluginReact.configs.flat.recommended,
   reactHooks.configs.flat.recommended,
   {
+    settings: {
+      react: {
+        version: "detect",
+      },
+    },
+  },
+  {
     files: ["**/*.{js,jsx}"],
     plugins: {
       "react-refresh": reactRefresh,
@@ -37,6 +44,15 @@ export default [
       // one place (src/i18n.js). Duplicating that shape as propTypes in ten
       // components would add noise without adding safety.
       "react/prop-types": "off",
+    },
+  },
+  {
+    // Node scripts run outside the browser bundle.
+    files: ["scripts/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
     },
   },
 ];
