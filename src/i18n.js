@@ -92,6 +92,11 @@ export const content = {
         { name: "French", level: "Fluent" },
         { name: "English", level: "Professional" },
       ],
+      details: [
+        { label: "Based in", value: "Tunis, Tunisia" },
+        { label: "Timezone", value: "GMT+1" },
+        { label: "Open to", value: "Freelance & full-time" },
+      ],
     },
     services: {
       eyebrow: "Services",
@@ -343,6 +348,11 @@ export const content = {
         { name: "Arabe", level: "Langue maternelle" },
         { name: "Français", level: "Courant" },
         { name: "Anglais", level: "Professionnel" },
+      ],
+      details: [
+        { label: "Basé à", value: "Tunis, Tunisie" },
+        { label: "Fuseau horaire", value: "GMT+1" },
+        { label: "Ouvert à", value: "Freelance et CDI" },
       ],
     },
     services: {

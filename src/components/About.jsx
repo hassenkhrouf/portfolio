@@ -16,7 +16,7 @@ export default function About({ t }) {
           </div>
         </Reveal>
 
-        <Reveal className="panel" delay={90}>
+        <Reveal className="panel about__side" delay={90}>
           <p className="label">{t.about.languagesTitle}</p>
           <ul className="langs">
             {t.about.languages.map((language) => (
@@ -26,6 +26,15 @@ export default function About({ t }) {
               </li>
             ))}
           </ul>
+
+          <dl className="details">
+            {t.about.details.map((detail) => (
+              <div key={detail.label}>
+                <dt>{detail.label}</dt>
+                <dd>{detail.value}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </div>
     </section>
