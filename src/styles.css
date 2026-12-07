@@ -1530,7 +1530,7 @@ section[id],
   }
 
   .brand__name {
-    display: none;
+    font-size: 0.82rem;
   }
 
   .project {
@@ -1592,6 +1592,23 @@ section[id],
 
   .stats > div:last-child {
     border-bottom: 0;
+  }
+}
+
+@media (max-width: 370px) {
+  .topbar__inner {
+    gap: 0.6rem;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .brand__mark {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.68rem;
+  }
+
+  .brand__name {
+    font-size: 0.74rem;
   }
 }
 

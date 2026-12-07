@@ -25,13 +25,14 @@ export default function Nav({ t, lang, theme, onLangChange, onThemeToggle }) {
   return (
     <header className="topbar">
       <div className="topbar__inner">
-        <a className="brand" href="#top" aria-label="Hassen Khrouf — home">
+        <a className="brand" href="#top">
           <span className="brand__mark" aria-hidden="true">
             HK
           </span>
           <span className="brand__name">
             hassen<em>.khrouf</em>
           </span>
+          <span className="sr-only"> — {t.nav.home}</span>
         </a>
 
         <nav

@@ -44,6 +44,7 @@ export const content = {
     },
     nav: {
       skip: "Skip to content",
+      home: "Home",
       sections: "Sections",
       language: "Language",
       menu: "Menu",
@@ -301,6 +302,7 @@ export const content = {
     },
     nav: {
       skip: "Aller au contenu",
+      home: "Accueil",
       sections: "Sections",
       language: "Langue",
       menu: "Menu",
