@@ -988,6 +988,11 @@ section[id],
   text-decoration: underline;
 }
 
+.project__private {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;

@@ -121,6 +121,7 @@ export const content = {
       live: "Live",
       code: "Code",
       more: "More repositories on GitHub",
+      privateRepo: "Private repo",
       items: [
         {
           name: "Job Board",
@@ -128,7 +129,7 @@ export const content = {
           body: "SEO-first job board for the Tunisian market: server-rendered listings, Prisma and PostgreSQL, an admin dashboard, and AI-assisted importing from source pages.",
           tags: ["Next.js", "Prisma", "PostgreSQL", "Vitest"],
           demo: "https://job-board-delta-six.vercel.app",
-          repo: "https://github.com/hassenkhrouf/job-board",
+          repo: null,
         },
         {
           name: "Northstar Bank",
@@ -372,6 +373,7 @@ export const content = {
       live: "Démo",
       code: "Code",
       more: "Plus de dépôts sur GitHub",
+      privateRepo: "Dépôt privé",
       items: [
         {
           name: "Job Board",
@@ -379,7 +381,7 @@ export const content = {
           body: "Plateforme d'emploi optimisée SEO pour le marché tunisien : annonces rendues côté serveur, Prisma et PostgreSQL, tableau de bord admin et import assisté par IA.",
           tags: ["Next.js", "Prisma", "PostgreSQL", "Vitest"],
           demo: "https://job-board-delta-six.vercel.app",
-          repo: "https://github.com/hassenkhrouf/job-board",
+          repo: null,
         },
         {
           name: "Northstar Bank",

@@ -44,9 +44,13 @@ export default function Work({ t }) {
                     <a href={project.demo} target="_blank" rel="noreferrer">
                       {t.work.live} <span aria-hidden="true">↗</span>
                     </a>
-                    <a href={project.repo} target="_blank" rel="noreferrer">
-                      {t.work.code} <span aria-hidden="true">↗</span>
-                    </a>
+                    {project.repo ? (
+                      <a href={project.repo} target="_blank" rel="noreferrer">
+                        {t.work.code} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span className="project__private">{t.work.privateRepo}</span>
+                    )}
                   </div>
                 </div>
               </article>
