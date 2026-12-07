@@ -26,6 +26,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Test content and assets
+        run: npm test
+
       - name: Check public assets
         run: npm run check:assets
 

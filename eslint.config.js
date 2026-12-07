@@ -47,8 +47,8 @@ export default [
     },
   },
   {
-    // Node scripts run outside the browser bundle.
-    files: ["scripts/**/*.mjs"],
+    // Node scripts and tests run outside the browser bundle.
+    files: ["scripts/**/*.mjs", "tests/**/*.mjs"],
     languageOptions: {
       globals: {
         ...globals.node,
