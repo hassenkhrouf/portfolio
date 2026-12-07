@@ -8,26 +8,37 @@ const links = [
   ["contact", "contact"],
 ];
 
-export default function Nav({ t, lang, onLangChange }) {
-  const [scrolled, setScrolled] = useState(false);
+export default function Nav({ t, lang, theme, onLangChange, onThemeToggle }) {
   const [open, setOpen] = useState(false);
 
+  // Close the mobile menu when the viewport grows past the breakpoint,
+  // otherwise it stays "open" invisibly and traps the next click.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const query = window.matchMedia("(min-width: 901px)");
+    const onChange = (event) => {
+      if (event.matches) setOpen(false);
+    };
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
   }, []);
 
   return (
-    <header className={`nav${scrolled ? " nav--scrolled" : ""}`}>
-      <div className="nav__inner">
-        <a className="nav__brand" href="#top" aria-label="Hassen Khrouf — home">
-          <span className="nav__mark">HK</span>
-          <span className="nav__name">Hassen Khrouf</span>
+    <header className="topbar">
+      <div className="topbar__inner">
+        <a className="brand" href="#top" aria-label="Hassen Khrouf — home">
+          <span className="brand__mark" aria-hidden="true">
+            HK
+          </span>
+          <span className="brand__name">
+            hassen<em>.khrouf</em>
+          </span>
         </a>
 
-        <nav className={`nav__links${open ? " is-open" : ""}`} aria-label="Sections">
+        <nav
+          id="site-menu"
+          className={`topbar__nav${open ? " is-open" : ""}`}
+          aria-label={t.nav.sections}
+        >
           {links.map(([key, id]) => (
             <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
               {t.nav[key]}
@@ -35,8 +46,8 @@ export default function Nav({ t, lang, onLangChange }) {
           ))}
         </nav>
 
-        <div className="nav__actions">
-          <div className="lang" role="group" aria-label="Language">
+        <div className="topbar__tools">
+          <div className="lang" role="group" aria-label={t.nav.language}>
             <button
               type="button"
               className={lang === "en" ? "is-active" : ""}
@@ -54,18 +65,55 @@ export default function Nav({ t, lang, onLangChange }) {
               FR
             </button>
           </div>
-          <a className="btn btn--small" href="#contact">
-            {t.nav.cta}
-          </a>
+
           <button
             type="button"
-            className="nav__burger"
+            className="icon-btn"
+            onClick={onThemeToggle}
+            aria-label={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}
+            title={theme === "dark" ? t.nav.themeToLight : t.nav.themeToDark}
+          >
+            <svg
+              className="icon-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+            <svg
+              className="icon-moon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+
+          <a className="btn btn--sm topbar__cta" href="#contact">
+            {t.nav.cta}
+          </a>
+
+          <button
+            type="button"
+            className={`menu-btn${open ? " is-open" : ""}`}
             aria-expanded={open}
-            aria-label="Menu"
+            aria-controls="site-menu"
+            aria-label={t.nav.menu}
             onClick={() => setOpen((value) => !value)}
           >
-            <span />
-            <span />
+            <i />
+            <i />
+            <i />
           </button>
         </div>
       </div>

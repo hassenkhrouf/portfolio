@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08090c" />
+    <meta name="color-scheme" content="dark light" />
 
     <title>Hassen Khrouf — Full-Stack Developer</title>
     <meta
@@ -12,6 +13,9 @@
     />
     <link rel="canonical" href="https://portfolio-lovat-nine-74.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Hassen Khrouf — Full-Stack Developer" />
@@ -28,6 +32,25 @@
     <meta property="og:locale:alternate" content="fr_FR" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://portfolio-lovat-nine-74.vercel.app/og.jpg" />
+
+    <script>
+      // Set the theme before the first paint so the page never flashes the wrong one.
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("hk-theme");
+        } catch (error) {
+          /* storage can be unavailable */
+        }
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+        document
+          .querySelector('meta[name="theme-color"]')
+          .setAttribute("content", theme === "light" ? "#f4f4ef" : "#08090c");
+      })();
+    </script>
 
     <script type="application/ld+json">
       {

@@ -12,6 +12,8 @@ const required = [
   "public/favicon.svg",
   "public/robots.txt",
   "public/sitemap.xml",
+  "public/fonts/inter-latin.woff2",
+  "public/fonts/jetbrains-mono-latin.woff2",
   "public/work/job-board.jpg",
   "public/work/banking.jpg",
   "public/work/kids-book.jpg",

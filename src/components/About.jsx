@@ -3,31 +3,30 @@ import Reveal from "./Reveal";
 export default function About({ t }) {
   return (
     <section className="section" id="about">
-      <div className="wrap about">
-        <Reveal className="about__head">
-          <p className="eyebrow">{t.about.eyebrow}</p>
-          <h2 className="h2">{t.about.title}</h2>
-        </Reveal>
-
-        <div className="about__body">
-          <Reveal className="about__text" delay={80}>
+      <div className="wrap split split--about">
+        <Reveal className="panel about__main">
+          <p className="label">{t.about.eyebrow}</p>
+          <h2 className="h2">
+            {t.about.titleLead} <em>{t.about.titleAccent}</em>
+          </h2>
+          <div>
             {t.about.body.map((paragraph) => (
               <p key={paragraph.slice(0, 24)}>{paragraph}</p>
             ))}
-          </Reveal>
+          </div>
+        </Reveal>
 
-          <Reveal className="about__langs" delay={160}>
-            <h3 className="h3">{t.about.languagesTitle}</h3>
-            <ul>
-              {t.about.languages.map((language) => (
-                <li key={language.name}>
-                  <span>{language.name}</span>
-                  <span className="muted">{language.level}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+        <Reveal className="panel" delay={90}>
+          <p className="label">{t.about.languagesTitle}</p>
+          <ul className="langs">
+            {t.about.languages.map((language) => (
+              <li key={language.name}>
+                <span>{language.name}</span>
+                <b>{language.level}</b>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
     </section>
   );

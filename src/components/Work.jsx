@@ -5,58 +5,61 @@ export default function Work({ t }) {
   return (
     <section className="section" id="work">
       <div className="wrap">
-        <Reveal className="section__head">
-          <p className="eyebrow">{t.work.eyebrow}</p>
+        <Reveal className="panel">
+          <p className="label">{t.work.eyebrow}</p>
           <h2 className="h2">{t.work.title}</h2>
-        </Reveal>
 
-        <div className="work">
-          {t.work.items.map((project, index) => (
-            <Reveal
-              className={`card${
-                index === t.work.items.length - 1 && t.work.items.length % 2 === 1
-                  ? " card--wide"
-                  : ""
-              }`}
-              key={project.name}
-              delay={index * 60}
-            >
-              <a className="card__media" href={project.demo} target="_blank" rel="noreferrer">
-                <img
-                  src={project.image}
-                  alt={`${project.name} interface`}
-                  loading="lazy"
-                  width="1440"
-                  height="900"
-                />
-              </a>
+          <div className="work">
+            {t.work.items.map((project, index) => (
+              <article className="project" key={project.name}>
+                <a
+                  className="project__media"
+                  href={project.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${project.name} — ${t.work.live}`}
+                >
+                  <span className="project__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <img
+                    className="project__img"
+                    src={project.image}
+                    alt={`${project.name} interface`}
+                    loading="lazy"
+                    width="1440"
+                    height="900"
+                  />
+                </a>
 
-              <div className="card__body">
-                <div className="card__top">
+                <div className="project__body">
                   <h3 className="h3">{project.name}</h3>
-                  <div className="card__links">
+                  <p>{project.body}</p>
+                  <ul className="tags">
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                  <div className="project__links">
                     <a href={project.demo} target="_blank" rel="noreferrer">
-                      {t.work.live} ↗
+                      {t.work.live} <span aria-hidden="true">↗</span>
                     </a>
                     <a href={project.repo} target="_blank" rel="noreferrer">
-                      {t.work.code} ↗
+                      {t.work.code} <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                 </div>
-                <p>{project.body}</p>
-                <ul className="tags">
-                  {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+              </article>
+            ))}
+          </div>
 
-        <a className="link-more" href={profile.github} target="_blank" rel="noreferrer">
-          {t.work.more} ↗
-        </a>
+          <div className="work__more">
+            <a className="link-underline" href={profile.github} target="_blank" rel="noreferrer">
+              {t.work.more}
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

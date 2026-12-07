@@ -7,7 +7,7 @@ export default function Footer({ t }) {
         <p>
           © {new Date().getFullYear()} {profile.name} · {t.footer.rights}
         </p>
-        <p className="muted">{t.footer.note}</p>
+        <p>{t.footer.note}</p>
         <div className="footer__links">
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub

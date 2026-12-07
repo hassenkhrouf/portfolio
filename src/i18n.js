@@ -10,6 +10,31 @@ export const profile = {
   photo: "/me.jpg",
 };
 
+const tech = [
+  { short: "Jv", name: "Java" },
+  { short: "Sb", name: "Spring" },
+  { short: "Ng", name: "Angular" },
+  { short: "Re", name: "React" },
+  { short: "Pg", name: "Postgres" },
+];
+
+const marquee = [
+  { short: "Jv", name: "Java" },
+  { short: "TS", name: "TypeScript" },
+  { short: "Sb", name: "Spring Boot" },
+  { short: "Ng", name: "Angular" },
+  { short: "Re", name: "React" },
+  { short: "Nx", name: "Next.js" },
+  { short: "Pg", name: "PostgreSQL" },
+  { short: "No", name: "Node.js" },
+  { short: "Dk", name: "Docker" },
+  { short: "My", name: "MySQL" },
+  { short: "Jn", name: "JUnit" },
+  { short: "Vt", name: "Vitest" },
+  { short: "Pw", name: "Playwright" },
+  { short: "Gt", name: "Git" },
+];
+
 export const content = {
   en: {
     meta: {
@@ -18,6 +43,12 @@ export const content = {
         "Full-stack developer in Tunis building web platforms with Spring Boot, Angular, React and PostgreSQL.",
     },
     nav: {
+      skip: "Skip to content",
+      sections: "Sections",
+      language: "Language",
+      menu: "Menu",
+      themeToLight: "Switch to light theme",
+      themeToDark: "Switch to dark theme",
       about: "About",
       work: "Work",
       experience: "Experience",
@@ -27,24 +58,29 @@ export const content = {
     },
     hero: {
       eyebrow: "Available for select opportunities",
-      name: "Hassen Khrouf",
-      roleA: "Full-stack developer",
-      roleB: "Spring Boot · Angular · React",
+      code: "<span>Hey, I'm Hassen</span>",
+      titleA: "Full-Stack",
+      titleB: "{Developer}",
+      role: "Spring Boot · Angular · React · PostgreSQL",
       intro:
         "Nine years in software, the last six building and shipping full-stack applications: REST APIs, PostgreSQL schemas, Angular and React interfaces, and the deployment that keeps them up.",
+      tag: "9 years · full-stack",
+      portraitAlt: "Portrait of Hassen Khrouf",
+      techLabel: "Core stack",
+      tech,
       primary: "See selected work",
       secondary: "Download CV",
-      meta: "Tunis, Tunisia · Remote-friendly",
     },
     stats: [
-      { value: "9+", label: "years in software" },
-      { value: "6+", label: "years full-stack" },
-      { value: "5+", label: "platforms shipped" },
-      { value: "2", label: "engineering degrees" },
+      { value: "9", suffix: "+", label: "years in software" },
+      { value: "6", suffix: "+", label: "years full-stack" },
+      { value: "5", suffix: "+", label: "platforms shipped" },
+      { value: "2", suffix: "", label: "engineering degrees" },
     ],
     about: {
-      eyebrow: "About",
-      title: "I like the part where the system has to hold.",
+      eyebrow: "About me",
+      titleLead: "I like the part where the system",
+      titleAccent: "has to hold.",
       body: [
         "I'm a full-stack developer based in Tunis. I work across the whole path of a feature: the PostgreSQL schema, the Spring Boot service that guards the rules, the Angular or React screen that makes it obvious, and the deployment that keeps it running.",
         "Most of my recent work is Java and TypeScript. Before that I spent three years building production Bubble applications for a company in Riyadh, and a year writing Solidity smart contracts for a crowdfunding dApp on Flare.",
@@ -80,10 +116,10 @@ export const content = {
       ],
     },
     work: {
-      eyebrow: "Selected work",
+      eyebrow: "Portfolio",
       title: "Things I built and still maintain",
-      live: "Live demo",
-      code: "Source",
+      live: "Live",
+      code: "Code",
       more: "More repositories on GitHub",
       items: [
         {
@@ -202,6 +238,7 @@ export const content = {
     skills: {
       eyebrow: "Toolbox",
       title: "What I work with",
+      marquee,
       groups: [
         { name: "Languages", items: ["Java", "TypeScript", "JavaScript", "PHP", "Dart", "SQL"] },
         {
@@ -232,7 +269,8 @@ export const content = {
     },
     contact: {
       eyebrow: "Contact",
-      title: "Have a project in mind?",
+      titleLead: "Have a project ",
+      titleAccent: "in mind?",
       body: "Tell me what you're building. I read every message and reply within a day.",
       meta: "Open to freelance & full-time roles · Tunis, GMT+1",
       email: "Email me",
@@ -244,7 +282,7 @@ export const content = {
       copied: "Copied",
     },
     footer: {
-      note: "Built with React and Vite. No template.",
+      note: "React + Vite · two themes · no UI library",
       rights: "All rights reserved.",
     },
   },
@@ -256,6 +294,12 @@ export const content = {
         "Développeur full stack à Tunis : Spring Boot, Angular, React et PostgreSQL.",
     },
     nav: {
+      skip: "Aller au contenu",
+      sections: "Sections",
+      language: "Langue",
+      menu: "Menu",
+      themeToLight: "Passer au thème clair",
+      themeToDark: "Passer au thème sombre",
       about: "À propos",
       work: "Projets",
       experience: "Parcours",
@@ -265,26 +309,31 @@ export const content = {
     },
     hero: {
       eyebrow: "Disponible pour des missions ciblées",
-      name: "Hassen Khrouf",
-      roleA: "Développeur full stack",
-      roleB: "Spring Boot · Angular · React",
+      code: "<span>Salut, moi c'est Hassen</span>",
+      titleA: "Développeur",
+      titleB: "{full stack}",
+      role: "Spring Boot · Angular · React · PostgreSQL",
       intro:
         "Neuf ans dans l'informatique, dont six à concevoir et livrer des applications full stack : API REST, schémas PostgreSQL, interfaces Angular et React, et le déploiement qui les maintient en ligne.",
+      tag: "9 ans · full stack",
+      portraitAlt: "Portrait de Hassen Khrouf",
+      techLabel: "Stack principale",
+      tech,
       primary: "Voir mes projets",
       secondary: "Télécharger le CV",
-      meta: "Tunis, Tunisie · Ouvert au remote",
     },
     stats: [
-      { value: "9+", label: "ans dans l'informatique" },
-      { value: "6+", label: "ans en full stack" },
-      { value: "5+", label: "plateformes livrées" },
-      { value: "2", label: "diplômes d'ingénierie" },
+      { value: "9", suffix: "+", label: "ans dans l'informatique" },
+      { value: "6", suffix: "+", label: "ans en full stack" },
+      { value: "5", suffix: "+", label: "plateformes livrées" },
+      { value: "2", suffix: "", label: "diplômes d'ingénierie" },
     ],
     about: {
       eyebrow: "À propos",
-      title: "J'aime le moment où le système doit tenir.",
+      titleLead: "J'aime le moment où le système",
+      titleAccent: "doit tenir.",
       body: [
-        "Je suis développeur full stack basé à Tunis. J'intervients sur toute la chaîne d'une fonctionnalité : le schéma PostgreSQL, le service Spring Boot qui protège les règles, l'écran Angular ou React qui rend tout évident, et le déploiement qui le garde en ligne.",
+        "Je suis développeur full stack basé à Tunis. J'interviens sur toute la chaîne d'une fonctionnalité : le schéma PostgreSQL, le service Spring Boot qui protège les règles, l'écran Angular ou React qui rend tout évident, et le déploiement qui le garde en ligne.",
         "L'essentiel de mon travail récent est en Java et TypeScript. Avant, j'ai passé trois ans à construire des applications Bubble en production pour une entreprise à Riyad, et un an à écrire des smart contracts Solidity pour une dApp de crowdfunding sur Flare.",
         "J'utilise les agents IA comme partie du flux de travail — pas pour éviter l'ingénierie, mais pour consacrer plus de temps aux décisions qui demandent du jugement.",
       ],
@@ -440,6 +489,7 @@ export const content = {
     skills: {
       eyebrow: "Boîte à outils",
       title: "Avec quoi je travaille",
+      marquee,
       groups: [
         { name: "Langages", items: ["Java", "TypeScript", "JavaScript", "PHP", "Dart", "SQL"] },
         {
@@ -470,7 +520,8 @@ export const content = {
     },
     contact: {
       eyebrow: "Contact",
-      title: "Un projet en tête ?",
+      titleLead: "Un projet ",
+      titleAccent: "en tête ?",
       body: "Dites-moi ce que vous construisez. Je lis chaque message et réponds sous 24 heures.",
       meta: "Ouvert aux missions freelance et CDI · Tunis, GMT+1",
       email: "Écrire",
@@ -482,7 +533,7 @@ export const content = {
       copied: "Copié",
     },
     footer: {
-      note: "Construit avec React et Vite. Sans template.",
+      note: "React + Vite · deux thèmes · sans librairie UI",
       rights: "Tous droits réservés.",
     },
   },
